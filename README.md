@@ -30,6 +30,7 @@ Using a local clone instead? The same flags apply:
 | --- | --- | --- |
 | `--tools <list>` | No | Comma-separated tool names to generate native slash commands/workflows for — see [Tool values](#tool-values). Without it, only Agent Skills are installed. Spaces around commas are fine (`opencode, kilo`). |
 | `<command> ...` | No | One or more command names to install — see [Command names](#command-names). With none, every command in `commands/` is installed. |
+| `-h`, `--help` | No | Print usage, flags, supported tools, and examples, then exit without installing. |
 
 Notes:
 - Agent Skills are **always** installed, regardless of flags.

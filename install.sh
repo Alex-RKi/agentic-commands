@@ -16,9 +16,39 @@ cleanup() {
 }
 trap cleanup EXIT
 
+usage() {
+  cat <<'EOF'
+agentic-commands installer
+
+Usage:
+  install.sh [--tools <list>] [<command> ...]
+
+Installs commands into the current directory. Agent Skills
+(.agents/skills/<name>/SKILL.md) are always installed; --tools only adds
+native slash commands or workflows on top.
+
+Arguments:
+  --tools <list>   Comma-separated tools to generate native commands for:
+                   opencode, kilo, claude, cursor, roo, windsurf, cline
+                   (Codex needs no flag - it reads the skills directly)
+  <command> ...    Command name to install, e.g. bootstrap.
+                   With none, all commands in commands/ are installed.
+  -h, --help       Show this help and exit.
+
+Examples:
+  install.sh
+  install.sh --tools opencode,kilo bootstrap
+  curl -fsSL https://raw.githubusercontent.com/Alex-RKi/agentic-commands/main/install.sh | bash -s -- --tools opencode bootstrap
+EOF
+}
+
 # Parse arguments
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    -h|--help)
+      usage
+      exit 0
+      ;;
     --tools)
       if [[ $# -lt 2 ]]; then
         echo "❌ --tools requires a comma-separated list of tools" >&2
